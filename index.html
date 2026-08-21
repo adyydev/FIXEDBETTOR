@@ -443,6 +443,69 @@
     @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
     .hero-c{animation:fadeUp .6s ease forwards}
     .hvis{animation:fadeUp .6s ease .1s forwards;opacity:0}
+/* ========== DAILY PICKS ========== */
+.daily{background:var(--bg2)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+@media(max-width:768px){.dgrid{grid-template-columns:1fr}}
+.dcard{
+  background:var(--card);border:1px solid var(--b);border-radius:var(--r);
+  padding:24px 22px;transition:all var(--e);position:relative;overflow:hidden;
+}
+.dcard:hover{border-color:var(--bh);box-shadow:var(--g)}
+.dcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);opacity:.6;
+}
+.dtag{
+  display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gold);background:rgba(201,162,39,.1);
+  padding:3px 9px;border-radius:4px;margin-bottom:12px;border:1px solid var(--b);
+}
+.dmatch{
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:1.05rem;font-weight:700;margin-bottom:10px;letter-spacing:-.01em;
+}
+.dmeta{display:flex;flex-wrap:wrap;gap:10px 16px;margin-bottom:12px}
+.dmeta span{font-size:.82rem;color:var(--td)}
+.dmeta strong{color:var(--gold);font-weight:700}
+.dnote{font-size:.85rem;color:var(--tm);line-height:1.55;border-top:1px solid rgba(255,255,255,.05);padding-top:12px}
+.dbig{
+  grid-column:1/-1;background:var(--card);border:1px solid var(--bh);
+  border-radius:var(--r);padding:28px 24px;position:relative;overflow:hidden;
+}
+.dbig::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold3),transparent);
+}
+.dbig .dtag{background:rgba(201,162,39,.15);border-color:var(--bh)}
+.dslip{
+  grid-column:1/-1;background:var(--card);border:1px solid var(--b);
+  border-radius:var(--r);padding:28px 24px;position:relative;
+}
+.dslip::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,#c9a227,#8a6e14,transparent);opacity:.7;
+}
+.slip-list{margin:14px 0 16px;padding:0}
+.slip-list li{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04);
+  font-size:.9rem;color:var(--td);
+}
+.slip-list li:last-child{border-bottom:none}
+.slip-list .pick{color:var(--t);font-weight:600}
+.slip-list .odds{color:var(--gold);font-weight:700;white-space:nowrap}
+.slip-total{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 14px;background:rgba(201,162,39,.08);border:1px solid var(--b);
+  border-radius:8px;font-size:.95rem;font-weight:700;
+}
+.slip-total span{color:var(--gold)}
+.dupdate{
+  text-align:center;margin-top:22px;font-size:.82rem;color:var(--tm);
+}
+.dupdate a{color:var(--gold);font-weight:600}
+.dupdate a:hover{text-decoration:underline}
   </style>
 </head>
 <body>
@@ -457,6 +520,7 @@
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#premium">Premium</a>
+<a href="#daily">Daily Picks</a>
       <a href="#analysis">How I Work</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
@@ -617,6 +681,87 @@
         <p>Trends. Goal difference. Quality of opposition faced.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec daily" id="daily">
+  <div class="wrap">
+    <div class="head">
+      <div class="lbl">Today’s Board</div>
+      <h2 class="ttl">Free Daily Picks</h2>
+      <p class="desc">3 free tips. 1 bet of the day. 1 long-shot slip. Updated daily on the channel.</p>
+    </div>
+
+    <div class="dgrid">
+
+      <!-- FREE TIP 1 — edit these -->
+      <div class="dcard">
+        <span class="dtag">Free Tip 1</span>
+        <div class="dmatch">Team A vs Team B</div>
+        <div class="dmeta">
+          <span>Pick: <strong>Over 2.5</strong></span>
+          <span>Odds: <strong>1.85</strong></span>
+        </div>
+        <p class="dnote">Short note on why this pick — replace with your reasoning.</p>
+      </div>
+
+      <!-- FREE TIP 2 -->
+      <div class="dcard">
+        <span class="dtag">Free Tip 2</span>
+        <div class="dmatch">Team C vs Team D</div>
+        <div class="dmeta">
+          <span>Pick: <strong>BTTS Yes</strong></span>
+          <span>Odds: <strong>1.72</strong></span>
+        </div>
+        <p class="dnote">Short note on why this pick — replace with your reasoning.</p>
+      </div>
+
+      <!-- FREE TIP 3 -->
+      <div class="dcard">
+        <span class="dtag">Free Tip 3</span>
+        <div class="dmatch">Team E vs Team F</div>
+        <div class="dmeta">
+          <span>Pick: <strong>Home Win</strong></span>
+          <span>Odds: <strong>1.90</strong></span>
+        </div>
+        <p class="dnote">Short note on why this pick — replace with your reasoning.</p>
+      </div>
+
+      <!-- BET OF THE DAY -->
+      <div class="dbig">
+        <span class="dtag">Bet of the Day</span>
+        <div class="dmatch">Team G vs Team H</div>
+        <div class="dmeta">
+          <span>Pick: <strong>Away Win</strong></span>
+          <span>Odds: <strong>2.10</strong></span>
+          <span>League: <strong>Premier League</strong></span>
+        </div>
+        <p class="dnote">Your main play for the day. Strongest edge. Replace with real match + reasoning.</p>
+      </div>
+
+      <!-- 10+ ODDS SLIP -->
+      <div class="dslip">
+        <span class="dtag">10+ Odds Slip</span>
+        <ul class="slip-list">
+          <li><span class="pick">Match 1 — Over 1.5</span><span class="odds">1.40</span></li>
+          <li><span class="pick">Match 2 — BTTS Yes</span><span class="odds">1.65</span></li>
+          <li><span class="pick">Match 3 — Home Win</span><span class="odds">1.90</span></li>
+          <li><span class="pick">Match 4 — Under 3.5</span><span class="odds">1.55</span></li>
+          <li><span class="pick">Match 5 — Away DNB</span><span class="odds">1.75</span></li>
+        </ul>
+        <div class="slip-total">
+          <span>Combined Odds</span>
+          <span>\~12.50</span>
+        </div>
+        <p class="dnote" style="margin-top:14px;border:none;padding:0">Long-shot accumulator. Higher risk. Replace legs with your real slip.</p>
+      </div>
+
+    </div>
+
+    <p class="dupdate">
+      Picks updated daily. More on Telegram →
+      <a href="https://t.me/fixedbettor1" target="_blank" rel="noopener noreferrer">t.me/fixedbettor1</a>
+    </p>
   </div>
 </section>
 
